@@ -66,7 +66,7 @@ window.CURRICULUM = {
         "core": "模型到底在读什么？为什么同一件事换个说法结果差很多？怎样才算「把需求说清楚」？",
         "concepts": "任务规格（目标 / 背景 / 材料 / 约束 / 输出格式）、少样本示例、拆任务与迭代、可验证的验收标准。",
         "goal": "不是背「咒语模板」，而是学会把模糊想法转写成一份别人和 AI 都能执行的任务说明。",
-        "pass": ""
+        "pass": "把同一任务写成一份模板，换 2 个不同 AI 都能稳定得到合格结果。"
       },
       "groups": [
         {
@@ -217,7 +217,7 @@ window.CURRICULUM = {
                 {
                   "label": "打开本地 zip",
                   "url": "Anthropic_提示词工程互动教程.zip",
-                  "local": false
+                  "local": true
                 },
                 {
                   "label": "GitHub 仓库",
@@ -319,7 +319,7 @@ window.CURRICULUM = {
         "core": "文字怎么变成数字？模型是在「理解」还是在「预测下一个 token」？幻觉从哪来？为什么长对话会忘事、同一问题两次答案不同？",
         "concepts": "Token 与分词、Next-token prediction、预训练 → SFT → RLHF、上下文窗口与注意力、采样与温度、幻觉与「锯齿状智能」。",
         "goal": "建立对 AI 的「心智模型」——知道它擅长统计规律而非事实核查，从而分清哪些任务可以放手、哪些必须人工复核。",
-        "pass": ""
+        "pass": "能用 3 分钟大白话向朋友讲清「AI 为什么会编造不存在的引用」，并说出 3 种降低幻觉的做法。"
       },
       "groups": [
         {
@@ -473,7 +473,7 @@ window.CURRICULUM = {
                 {
                   "label": "打开本地 PDF",
                   "url": "DataWhale_Happy_LLM中文教程.pdf",
-                  "local": false
+                  "local": true
                 },
                 {
                   "label": "GitHub 仓库",
@@ -494,12 +494,12 @@ window.CURRICULUM = {
                 {
                   "label": "LLM 讲义",
                   "url": "李宏毅_2025_生成式AI_LLM讲义.pdf",
-                  "local": false
+                  "local": true
                 },
                 {
                   "label": "Agent 讲义",
                   "url": "李宏毅_2025_生成式AI_Agent讲义.pdf",
-                  "local": false
+                  "local": true
                 }
               ]
             },
@@ -538,7 +538,7 @@ window.CURRICULUM = {
         "core": "AI 为什么不能直接碰你的文件？工具是怎么被「发现」和「调用」的？MCP 和传统 API、Function Calling 是什么关系？权限边界在哪？",
         "concepts": "Host / Client / Server 三角色、Tools / Resources / Prompts 三类能力、JSON-RPC 2.0、stdio 与 Streamable HTTP、人工确认闸门、协议版本与扩展。",
         "goal": "理解「协议」为何能解耦模型与工具——这正是你换任何 AI 工具都不受限制的技术原因。",
-        "pass": ""
+        "pass": "亲手配好一个 Server，能完整复述一次调用链（用户 → Host → LLM 决定调工具 → Client → Server → 结果回传），并解释为何「写一次，多处可用」。"
       },
       "groups": [
         {
@@ -771,7 +771,7 @@ window.CURRICULUM = {
                 {
                   "label": "打开本地 HTML",
                   "url": "MCP中文学习路径.html",
-                  "local": false
+                  "local": true
                 },
                 {
                   "label": "在线最新版",
@@ -904,7 +904,7 @@ window.CURRICULUM = {
         "core": "模型不知道的新资料怎么喂进去？为什么不能只靠「超长上下文」或微调？检索错了会怎样？",
         "concepts": "分块策略、Embedding 与向量相似度、检索与重排、召回率与精度、引用溯源、RAG vs 长上下文 vs 微调的选型边界。",
         "goal": "理解「知识在上下文里」这件事是可以被工程化设计的，而不是把资料一股脑粘贴进对话框。",
-        "pass": ""
+        "pass": "面对一次「知识库答错」，能判断问题出在分块、检索还是生成环节，并说出对应的改进手段。"
       },
       "groups": [
         {
@@ -993,7 +993,7 @@ window.CURRICULUM = {
         "core": "对话界面之外，程序怎么调用模型？什么时候用固定工作流、什么时候让模型自主决策？怎么防止它跑偏、死循环或烧钱？",
         "concepts": "API / Key / token 计费与预算、System Prompt 与工具 Schema、Workflow vs Agent（控制权归谁）、Eval 评测、护栏与 Human-in-the-loop。",
         "goal": "从「用产品」跨到「搭系统」——能用最简单的代码组合出可靠流程，而不是依赖某个平台的封装。",
-        "pass": ""
+        "pass": "用几十行代码跑通「调 API → 调工具 → 看结果 → 再决策」的循环，并说清为什么这个场景不需要更复杂的 Agent 框架。"
       },
       "groups": [
         {
@@ -1196,7 +1196,7 @@ window.CURRICULUM = {
                 {
                   "label": "打开本地 HTML",
                   "url": "Anthropic_Building_Effective_Agents.html",
-                  "local": false
+                  "local": true
                 },
                 {
                   "label": "官方在线版",
