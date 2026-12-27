@@ -135,6 +135,12 @@
     <ul class="methods" id="methods"></ul>
   </section>
 
+  <section class="card" id="guideNav">
+    <h2>循序渐进教程 · 先看讲义，再查资源</h2>
+    <p class="lead" style="margin-top:6px;font-size:13px">按「基础概念 → 文件结构 → 关键实现 → 实践应用」跟学，每章都有动手验证与自检问题。</p>
+    <div class="grid" id="guideList" style="margin-top:12px"></div>
+  </section>
+
   <div class="controls">
     <div class="row" style="margin-bottom:8px">
       <input type="search" id="search" placeholder="搜索标题、说明、来源或标签…">
@@ -211,6 +217,18 @@
     return '<div class="layer"><b>'+esc(l.id)+' · '+esc(l.name)+'</b><span>'+esc(l.desc)+'</span></div>';
   }).join('');
   $('methods').innerHTML = C.methods.map(function(m){return '<li>'+esc(m)+'</li>';}).join('');
+
+  function guideUrl(path){
+    return location.protocol==='file:' ? path : 'https://github.com/wxcdflzgr/ai-fluency-hub/blob/main/' + encodeURI(path);
+  }
+  $('guideList').innerHTML = (C.guides||[]).map(function(g,i){
+    var external = location.protocol!=='file:';
+    return '<div class="item"><div class="tags"><span class="tag t-doc">教程 '+(i===0?'总览':i)+'</span></div>'+
+      '<div class="title">'+esc(g.title)+'</div>'+
+      '<p class="desc">'+esc(g.goal)+'</p>'+
+      '<p class="desc" style="color:var(--green)">产出：'+esc(g.output)+'</p>'+
+      '<div class="links"><a href="'+esc(guideUrl(g.path))+'"'+(external?' target="_blank" rel="noopener"':'')+'>阅读本章</a></div></div>';
+  }).join('');
 
   var types = [
     {id:'all',label:'全部'}, {id:'video',label:'视频 / 视频课'},
