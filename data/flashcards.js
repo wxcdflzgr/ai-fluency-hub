@@ -1,0 +1,50 @@
+window.FLASHCARDS = [
+  {id:"c01", stage:"overview", q:"为什么「反复看资料」记不住，而「合上资料考自己」记得牢？", a:"看只产生熟悉感（认得出），主动回忆才重建记忆痕迹并加固它。Dunlosky 2013 综述中，练习测试与分散练习是仅有的两个高效用方法，重读与划重点为低效用。", source:"记忆方法 · Dunlosky et al. (2013)"},
+  {id:"c02", stage:"overview", q:"Roediger & Karpicke (2006) 一周后的关键结果是什么？", a:"5 分钟时重读组略优（约 83% vs 70%），但一周后主动测试组约 61%、反复重读组约 40%——短期感觉流畅，长期靠提取。", source:"记忆方法 · Roediger & Karpicke (2006)"},
+  {id:"c03", stage:"overview", q:"「深入理解」的三层含义是哪三层？", a:"能解释（知道为什么）、能复现（亲手跑通最小版本）、能选型（判断该用提示词 / RAG / MCP / API / 微调）。", source:"guides/01-基础概念.md · 总览"},
+  {id:"c04", stage:"overview", q:"三层理解（原理层 / 接口层 / 系统层）各解决什么问题？", a:"原理层：模型凭什么回答、为什么错；接口层：提示词、MCP、RAG、API 这些通用语言如何接外部世界；系统层：工作流 vs Agent、评测、权限与成本护栏。", source:"guides/01-基础概念.md"},
+  {id:"c05", stage:"overview", q:"五层理解阶梯 L1 到 L5 分别叫什么？", a:"L1 对话使用者 → L2 原理理解者 → L3 上下文工程师 → L4 系统集成者 → L5 判断架构者。本资料目标是从 L1 到 L4，L5 靠真实项目成长。", source:"guides/01-基础概念.md"},
+  {id:"c06", stage:"overview", q:"L3「上下文工程师」和 L4「系统集成者」的分界线是什么？", a:"L3 能把模糊需求写成可验证规格、设计提示/知识/工具描述；L4 进一步用 MCP / RAG / API 把 AI 接进真实文件与流程，模型与客户端都可替换。", source:"guides/01-基础概念.md"},
+  {id:"c07", stage:"overview", q:"本仓库为什么要「数据与页面分离」？", a:"新增资源只改 data/curriculum.js，页面自动渲染；数据可独立复用、便于用对话维护，也不必碰 index.html。", source:"guides/02-文件结构.md"},
+  {id:"c08", stage:"overview", q:"为什么数据用 window.CURRICULUM 的 JS 文件而不是 fetch(JSON)？", a:"普通 <script> 加载不受 file:// 跨域限制，本地双击 index.html 也能离线打开。", source:"guides/02-文件结构.md"},
+
+  {id:"c09", stage:"s1", q:"任务规格五要素是什么？", a:"任务（做什么）、背景（为什么/给谁）、材料（依据是什么）、约束（什么不能做）、输出格式（交付成什么样）。", source:"guides/01-基础概念.md · 1.3"},
+  {id:"c10", stage:"s1", q:"阶段 01「怎么算真懂了」的过关标准是什么？", a:"把同一任务写成一份模板，换 2 个不同 AI 都能稳定得到合格结果。", source:"data/curriculum.js · s1"},
+  {id:"c11", stage:"s1", q:"为什么迭代提示词时建议「一次只改一个变量」？", a:"否则无法判断是哪句话起了作用；每次只改一条约束或补一条示例，才能积累可复用的因果经验。", source:"guides/01-基础概念.md · 1.3"},
+  {id:"c12", stage:"s1", q:"「提示词不是咒语」这句话的本质意思是什么？", a:"可迁移的是任务规格结构，不是背固定口令；结构写成文件后换模型只需替换材料。", source:"guides/03-关键实现.md · 3.1"},
+  {id:"c13", stage:"s1", q:"什么是「合上资料先写能想起的一切」？", a:"主动回忆（free recall）的具体做法：不看原文先复述，再对照修正，漏洞才是真正要补的内容。", source:"记忆方法 · 检索练习"},
+
+  {id:"c14", stage:"s2", q:"模型生成回答的底层机制是什么？", a:"根据上文预测下一个最可能出现的 token，逐步连成回复；优化目标是「像真话」，不是「一定为真」。", source:"guides/01-基础概念.md · 1.1"},
+  {id:"c15", stage:"s2", q:"训练三阶段是什么？", a:"预训练（海量文本学语言与知识）→ 监督微调（学会按指令对话）→ 对齐（有用、无害、可控）。", source:"guides/01-基础概念.md · 1.1"},
+  {id:"c16", stage:"s2", q:"AI 为什么会「一本正经地编造不存在的引用」？", a:"它做的是基于统计规律的 token 预测，没有内建事实核查；遇到知识缺口也会生成看起来合理的内容。", source:"guides/01-基础概念.md · 1.1"},
+  {id:"c17", stage:"s2", q:"说出 3 种降低幻觉的做法。", a:"① 给一手材料并要求仅依据材料；② 要求标注出处/引用；③ 关键事实人工或交叉核实。补充：降低温度、要求缺失时写「待确认」。", source:"guides/01-基础概念.md · 1.1"},
+  {id:"c18", stage:"s2", q:"为什么长对话会「忘事」？", a:"上下文窗口有限，更早的内容会被挤出或截断；长任务要分阶段、给摘要、把关键上下文写进文件。", source:"guides/01-基础概念.md · 1.1"},
+  {id:"c19", stage:"s2", q:"同一问题两次答案不同，原因是什么？怎么让输出更稳定？", a:"采样带随机性（温度等参数控制）；固定任务规格、给示例、降低 temperature。", source:"guides/01-基础概念.md · 1.1"},
+  {id:"c20", stage:"s2", q:"阶段 02「怎么算真懂了」的过关标准是什么？", a:"能用 3 分钟大白话向朋友讲清「AI 为什么会编造不存在的引用」，并说出 3 种降低幻觉的做法。", source:"data/curriculum.js · s2"},
+
+  {id:"c21", stage:"s3", q:"MCP 与 AI、工具的比喻是什么？", a:"MCP 是「AI 与外部工具之间的通用插座」：AI 是电器，MCP Server 提供能力，客户端负责连接。", source:"guides/02-文件结构.md · 2.2"},
+  {id:"c22", stage:"s3", q:"MCP 通信基于什么协议？核心三步是什么？", a:"JSON-RPC 2.0；核心三步：initialize（握手）→ tools/list（发现工具及参数 schema）→ tools/call（调用并返回结果）。", source:"guides/03-关键实现.md · 3.2"},
+  {id:"c23", stage:"s3", q:"mcp.json 里 mcpServers / command / args / env 各起什么作用？", a:"mcpServers 是服务注册表；command + args 定义如何启动服务进程（stdio 为本地标准输入输出）；env 传环境变量，密钥放这里而不写进源码。", source:"guides/02-文件结构.md · 2.2"},
+  {id:"c24", stage:"s3", q:"为什么「工具描述写得清楚」会直接影响调用成功率？", a:"@mcp.tool() 的注释和参数类型会直接交给模型，决定它是否知道何时调用、如何填参数、什么不能做。", source:"guides/03-关键实现.md · 3.2"},
+  {id:"c25", stage:"s3", q:"写一个读本地文件的 MCP 工具，为什么必须做路径校验？", a:"防止工具被要求读取授权目录之外的任意文件；用 is_relative_to(base) 之类约束建立最小权限边界。", source:"guides/03-关键实现.md · 3.2"},
+  {id:"c26", stage:"s3", q:"接入客户端前为什么先用 Inspector 自测？", a:"先单独验证 tools/list 与 tools/call 正常，把「服务本身的问题」和「客户端配置的问题」分开，排障更快。", source:"guides/03-关键实现.md · 3.2"},
+  {id:"c27", stage:"s3", q:"写 MCP 服务却收到 403，说明了什么？", a:"工具能力 = 接口定义 × 凭据权限范围。重连只刷新凭据、不扩大 scope；要给 token 或应用补授对应写权限。", source:"guides/02-文件结构.md · 2.2"},
+  {id:"c28", stage:"s3", q:"阶段 03「怎么算真懂了」的过关标准是什么？", a:"亲手配好一个 Server，完整复述调用链（用户 → Host → LLM 决定调工具 → Client → Server → 结果回传），并解释为何「写一次，多处可用」。", source:"data/curriculum.js · s3"},
+
+  {id:"c29", stage:"s35", q:"RAG 解决什么问题？最小闭环四步是什么？", a:"解决模型不知道你的私有资料；四步：切分 → 嵌入 → 检索 → 带出处生成。", source:"guides/03-关键实现.md · 3.4"},
+  {id:"c30", stage:"s35", q:"什么时候该用 RAG，什么时候直接塞进长上下文？", a:"文档少、一次性分析优先长上下文；文档多、持续更新、需要可追溯出处时用 RAG。不要默认一切都上 RAG。", source:"guides/03-关键实现.md · 3.4"},
+  {id:"c31", stage:"s35", q:"RAG 最常见的三个坑是什么？怎么验证？", a:"切分截断语义、检索不准、生成不标出处；验证方法：问一个文档里没有的问题，看它是否老实说「资料中未提及」。", source:"guides/03-关键实现.md · 3.4"},
+  {id:"c32", stage:"s35", q:"阶段 3.5「怎么算真懂了」的过关标准是什么？", a:"面对一次「知识库答错」，能判断问题出在分块、检索还是生成环节，并说出对应的改进手段。", source:"data/curriculum.js · s35"},
+
+  {id:"c33", stage:"s4", q:"最小 API 调用脚本里，环境变量与超时、usage 分别有什么用？", a:"密钥放环境变量避免入库；timeout 防卡死；resp.usage 给出 token 消耗，是成本意识的起点。", source:"guides/03-关键实现.md · 3.3"},
+  {id:"c34", stage:"s4", q:"为什么 .env 必须写进 .gitignore？", a:"密钥与代码分离，避免把 API Key 提交进公开仓库；这是从第一次写脚本就该养成的习惯。", source:"guides/02-文件结构.md · 2.3"},
+  {id:"c35", stage:"s4", q:"工作流 vs Agent，怎么选？", a:"步骤可预先穷举、重复任务用确定性工作流更稳更省；只有步骤无法预先确定时才交给自主决策的 Agent。", source:"guides/04-实践应用.md · 实践 C"},
+  {id:"c36", stage:"s4", q:"阶段 04「怎么算真懂了」的过关标准是什么？", a:"用几十行代码跑通「调 API → 调工具 → 看结果 → 再决策」的循环，并说清为什么这个场景不需要更复杂的 Agent 框架。", source:"data/curriculum.js · s4"},
+
+  {id:"c37", stage:"practice", q:"遇到报错时的排查顺序是什么？", a:"先最底层（网络 / 凭据 / 服务本身），再中间层（检索 / 参数），最后才怀疑模型。换任何工具这个顺序都成立。", source:"guides/04-实践应用.md"},
+  {id:"c38", stage:"practice", q:"GitHub 的 blob 文件视图与 GitHub Pages 网址有什么本质区别？", a:"blob 只是代码查看器、不执行脚本，所以看到源码不能打勾；Pages 是静态站点托管，浏览器会执行 HTML/JS，交互才生效。", source:"guides/04 · 延伸 / Pages"},
+  {id:"c39", stage:"practice", q:"页面里勾选的进度存在哪？换设备怎么办？", a:"存在当前浏览器的 localStorage，不会写回仓库；换设备用「导出进度 / 导入进度」迁移 JSON。", source:"index.html · README.md"},
+  {id:"c40", stage:"practice", q:"「渐进式总结」为什么不能单独解决记不住？", a:"加粗、高亮、整理笔记属于低效用方法，只提升笔记可检索性；必须把要点转成主动回忆的问题/卡片才形成记忆。", source:"记忆方法 · Dunlosky et al. (2013)"},
+  {id:"c41", stage:"practice", q:"费曼式自我讲解有效吗？关键条件是什么？", a:"自解释有中等效用（Bisra 2018 元分析 g=0.55），关键是**自己真的产出解释**并对照原始资料核验，流畅但错误的讲解会固化误解。", source:"记忆方法 · Chi 1994 / Bisra 2018"},
+  {id:"c42", stage:"practice", q:"交错练习（interleaving）为什么有帮助？", a:"混合不同题型迫使你先判断「该用哪种方法」，训练策略选择而非照搬上一题；Rohrer & Taylor (2007) 显示一周后混合练习显著优于分块练习。", source:"记忆方法 · Rohrer & Taylor (2007)"}
+];

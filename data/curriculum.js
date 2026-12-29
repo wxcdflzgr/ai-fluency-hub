@@ -2,7 +2,7 @@ window.CURRICULUM = {
   "meta": {
     "title": "AI 学习资料包 · 从豆包到工具自由",
     "subtitle": "熟练使用 AI、不限定具体工具或平台 · 交互式学习手册",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "updated": "2026-12-27",
     "source": "整理自本地《AI深度学习完整资料包.html》，并补充 GitHub 社区核验资源",
     "overview": "收集链接只是入口。真正的深入理解有三层含义：能解释（知道为什么）、能复现（亲手跑通最小版本）、能选型（判断该用提示词 / RAG / MCP / API / 微调）。越往上，越不依赖任何单一 App。",
@@ -1374,6 +1374,11 @@ window.CURRICULUM = {
     }
   ],
   "changelog": [
+    {
+      "date": "2026-12-29",
+      "version": "1.2.0",
+      "note": "新增 review.html 记忆卡复习页与 data/flashcards.js（42 张自测卡，主动回忆 + 间隔重复），依据认知科学证据与 Anki / FSRS 开源实践。"
+    },
     {
       "date": "2026-12-27",
       "version": "1.1.0",

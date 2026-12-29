@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>记忆卡复习 · AI 学习资料包</title>
+<style>
+  :root{
+    --bg:#f6f8fb;--card:#ffffff;--ink:#1b2430;--sub:#5a6675;--line:#e3e8ef;
+    --blue:#2563eb;--blue-bg:#eff6ff;--teal:#0d9488;--teal-bg:#f0fdfa;
+    --amber:#b45309;--amber-bg:#fffbeb;--green:#15803d;--green-bg:#f0fdf4;
+    --red:#b91c1c;--red-bg:#fef2f2;--soft:#f1f5f9;--radius:12px
+  }
+  [data-theme="dark"]{
+    --bg:#111721;--card:#1a2230;--ink:#e7edf5;--sub:#9aa8ba;--line:#2b3646;
+    --blue:#60a5fa;--blue-bg:#172b47;--teal:#2dd4bf;--teal-bg:#123133;
+    --amber:#fbbf24;--amber-bg:#3a2c14;--green:#4ade80;--green-bg:#133023;
+    --red:#f87171;--red-bg:#3b1d1d;--soft:#222c3c
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:860px;margin:0 auto;padding:26px 20px 70px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px}
+  h1{font-size:22px;margin:0 0 6px;font-weight:600}
+  h2{font-size:16px;margin:0;font-weight:600}
+  p{margin:0 0 8px}
+  .lead{color:var(--sub);font-size:13px}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+  .chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+  .chip:hover:not(.active){border-color:var(--blue);color:var(--blue)}
+  .btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}
+  .btn:hover{border-color:var(--blue);color:var(--blue)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{opacity:.9;color:#fff}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .stat{border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:12px 14px}
+  .stat b{display:block;font-size:20px;font-weight:600;color:var(--blue)}
+  .stat span{font-size:12px;color:var(--sub)}
+  .flash{min-height:240px;display:flex;flex-direction:column;justify-content:space-between}
+  .qtag{display:inline-block;font-size:11px;border-radius:5px;padding:2px 8px;background:var(--teal-bg);color:var(--teal);font-weight:600}
+  .question{font-size:19px;font-weight:600;line-height:1.5;margin:16px 0}
+  .answer{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;font-size:14px;color:var(--ink)}
+  .source{font-size:12px;color:var(--sub);margin-top:10px}
+  .rate{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .rate button{padding:12px;font:inherit;font-size:14px;font-weight:600;border-radius:9px;cursor:pointer;border:1px solid var(--line)}
+  .r-again{background:var(--red-bg);color:var(--red);border-color:var(--red)}
+  .r-hard{background:var(--amber-bg);color:var(--amber);border-color:var(--amber)}
+  .r-good{background:var(--green-bg);color:var(--green);border-color:var(--green)}
+  .bar{height:8px;background:var(--soft);border-radius:999px;overflow:hidden;margin-top:12px}
+  .bar>span{display:block;height:100%;background:var(--teal);width:0;border-radius:999px;transition:width .2s}
+  .tips{font-size:12px;color:var(--sub);padding-left:18px;margin:0}
+  .tips li{margin-bottom:5px}
+  @media(max-width:560px){.wrap{padding:16px 12px 50px}.card{padding:16px}.stats{grid-template-columns:1fr 1fr}.rate{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row" style="justify-content:space-between;margin-bottom:16px">
+    <a href="index.html">← 返回资源地图</a>
+    <div class="row">
+      <button class="btn" id="themeBtn">切换深色</button>
+      <button class="btn" id="exportBtn">导出复习记录</button>
+      <button class="btn" id="importBtn">导入复习记录</button>
+      <input type="file" id="importFile" accept="application/json" style="display:none">
+      <button class="btn" id="resetBtn">重置</button>
+    </div>
+  </div>
+
+  <header class="card">
+    <h1>记忆卡复习 · 把「看过」变成「记得」</h1>
+    <p class="lead">先合上资料自己答，再翻面核对，最后按「忘了 / 模糊 / 记得」安排下一次复习。复习排期与记录保存在本机浏览器。</p>
+    <div class="stats">
+      <div class="stat"><b id="dueCount">0</b><span>今日待复习</span></div>
+      <div class="stat"><b id="masteredCount">0</b><span>已掌握（间隔 ≥ 7 天）</span></div>
+      <div class="stat"><b id="totalCount">0</b><span>卡片总数</span></div>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="row" style="margin-bottom:10px">
+      <button class="chip active" data-mode="due">今日复习</button>
+      <button class="chip" data-mode="all">全部卡片</button>
+      <button class="chip" data-mode="mix">随机 5 张（交错练习）</button>
+    </div>
+    <div class="row" id="stageFilters" style="margin-bottom:14px"></div>
+    <div class="flash" id="flash"></div>
+    <div class="bar"><span id="sessionBar"></span></div>
+    <p class="lead" id="sessionInfo" style="margin-top:8px"></p>
+  </section>
+
+  <section class="card">
+    <h2>为什么这样记？</h2>
+    <ul class="tips" style="margin-top:10px">
+      <li><strong>主动回忆</strong>：Dunlosky 等 (2013) 对 10 种学习方法的综述中，练习测试与分散练习是仅有的两项「高效用」方法；重读、划重点、总结均为低效用。</li>
+      <li><strong>测试效应</strong>：Roediger &amp; Karpicke (2006) 发现一周后主动测试组约记住 61%，反复重读组约 40%。</li>
+      <li><strong>间隔重复</strong>：Cepeda 等 (2006) 元分析显示，在总时间相同下分散复习长期效果更好；FSRS / SM-2 是个性化排期的工程实现。</li>
+      <li><strong>外部记忆</strong>：卡片与进度保存在仓库文件和浏览器，不靠硬背；学完一章再在对话里说「考我阶段 0X」，由我出题、纠错并记入 <code>docs/NOTES.md</code>。</li>
+    </ul>
+    <p class="lead" style="margin-top:12px">参考开源项目：<a href="https://github.com/ankitects/anki" target="_blank" rel="noopener">ankitects/anki</a> · <a href="https://github.com/open-spaced-repetition/fsrs4anki" target="_blank" rel="noopener">open-spaced-repetition/fsrs4anki</a> · <a href="https://github.com/open-spaced-repetition/ts-fsrs" target="_blank" rel="noopener">ts-fsrs</a> · <a href="https://github.com/st3v3nmw/obsidian-spaced-repetition" target="_blank" rel="noopener">obsidian-spaced-repetition</a></p>
+  </section>
+</div>
+
+<script src="data/flashcards.js"></script>
+<script>
+(function(){
+  var F = window.FLASHCARDS;
+  if(!F){document.body.innerHTML='<div class="wrap"><div class="card">未能加载 data/flashcards.js</div></div>';return;}
+  var KEY='ai-fluency-hub:srs:v1', THEME='ai-fluency-hub:theme:v1';
+  function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function $(id){return document.getElementById(id);}
+  var state = load(KEY, {});
+  var stageNames = {overview:'总览与结构',s1:'01 会提问',s2:'02 懂原理',s3:'03 MCP',s35:'3.5 RAG',s4:'04 API/Agent',practice:'实践与记忆法'};
+  var mode='due', stage='all', queue=[], pos=0, revealed=false, sessionDone=0;
+
+  function cardState(id){
+    if(!state[id]) state[id]={reps:0,interval:0,ease:2.5,due:0};
+    return state[id];
+  }
+  function isDue(c){return cardState(c.id).due <= Date.now();}
+  function isMastered(c){return cardState(c.id).interval >= 7;}
+  function applyTheme(){
+    var t=load(THEME,'light');document.documentElement.setAttribute('data-theme',t);
+    $('themeBtn').textContent=t==='dark'?'切换浅色':'切换深色';
+  }
+  applyTheme();
+  $('themeBtn').onclick=function(){save(THEME,load(THEME,'light')==='dark'?'light':'dark');applyTheme();};
+
+  $('stageFilters').innerHTML='<button class="chip active" data-stage="all">全部阶段</button>'+
+    Object.keys(stageNames).map(function(k){return '<button class="chip" data-stage="'+k+'">'+stageNames[k]+'</button>';}).join('');
+
+  function pickQueue(){
+    var pool=F.filter(function(c){return stage==='all'||c.stage===stage;});
+    if(mode==='due') queue=pool.filter(isDue);
+    else if(mode==='mix'){
+      var copy=pool.slice().sort(function(){return Math.random()-0.5;});
+      queue=copy.slice(0,5);
+    } else queue=pool.slice();
+    pos=0;sessionDone=0;revealed=false;
+  }
+  function updateStats(){
+    $('dueCount').textContent=F.filter(isDue).length;
+    $('masteredCount').textContent=F.filter(isMastered).length;
+    $('totalCount').textContent=F.length;
+  }
+  function render(){
+    updateStats();
+    if(!queue.length){
+      $('flash').innerHTML='<div style="padding:36px 0;text-align:center"><h2>这一轮没有待复习的卡片</h2><p class="lead" style="margin-top:8px">可以切到「全部卡片」主动抽查，或过一会儿再来；遗忘曲线需要间隔，不必一次背完。</p></div>';
+      $('sessionBar').style.width='100%';
+      $('sessionInfo').textContent='本轮完成 0 张';
+      return;
+    }
+    if(pos>=queue.length){
+      $('flash').innerHTML='<div style="padding:36px 0;text-align:center"><h2>本轮完成：'+sessionDone+' 张</h2><p class="lead" style="margin-top:8px">已按你的自评安排下次复习。切到「今日复习」可继续到期卡片。</p></div>';
+      $('sessionBar').style.width='100%';
+      $('sessionInfo').textContent='本轮完成 '+sessionDone+' 张';
+      return;
+    }
+    var c=queue[pos], s=cardState(c.id);
+    var meta='间隔 '+s.interval+' 天 · 难度系数 '+s.ease.toFixed(2);
+    var body='<div><div class="row" style="justify-content:space-between"><span class="qtag">'+esc(stageNames[c.stage]||c.stage)+'</span><span class="lead">'+esc(meta)+'</span></div>'+
+      '<div class="question">'+esc(c.q)+'</div>';
+    if(revealed){
+      body+='<div class="answer"><strong>答案：</strong>'+esc(c.a)+'<div class="source">出处：'+esc(c.source)+'</div></div>'+
+        '<div class="rate"><button class="r-again" data-rate="again">忘了 · 10 分钟后再来</button>'+
+        '<button class="r-hard" data-rate="hard">模糊 · 2 天后</button>'+
+        '<button class="r-good" data-rate="good">记得 · 拉长间隔</button></div>';
+    } else {
+      body+='<button class="btn primary" id="showBtn" style="align-self:flex-start;margin-top:8px">显示答案</button>';
+    }
+    $('flash').innerHTML=body+'</div>';
+    var pct=Math.round(pos/queue.length*100);
+    $('sessionBar').style.width=pct+'%';
+    $('sessionInfo').textContent='第 '+(pos+1)+' / '+queue.length+' 张 · 本轮已完成 '+sessionDone+' 张';
+  }
+  function rate(kind){
+    var c=queue[pos], s=cardState(c.id), now=Date.now(), day=86400000;
+    if(kind==='again'){
+      s.reps=0;s.interval=0;s.ease=Math.max(1.3,s.ease-0.2);s.due=now+10*60000;
+    } else if(kind==='hard'){
+      s.reps+=1;s.interval=Math.max(1,Math.round(s.interval*1.2)||1);s.due=now+s.interval*day;
+    } else {
+      s.reps+=1;
+      if(s.reps===1) s.interval=1;
+      else if(s.reps===2) s.interval=3;
+      else s.interval=Math.max(s.interval+1,Math.round(s.interval*s.ease));
+      s.ease=Math.min(2.8,s.ease+0.1);s.due=now+s.interval*day;
+    }
+    save(KEY,state);
+    sessionDone++;pos++;revealed=false;render();
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.id==='showBtn'){revealed=true;render();return;}
+    if(t.dataset && t.dataset.rate){rate(t.dataset.rate);return;}
+    if(t.dataset && t.dataset.mode){
+      mode=t.dataset.mode;
+      [].forEach.call(document.querySelectorAll('[data-mode]'),function(b){b.classList.toggle('active',b.dataset.mode===mode);});
+      pickQueue();render();return;
+    }
+    if(t.dataset && t.dataset.stage){
+      stage=t.dataset.stage;
+      [].forEach.call($('stageFilters').querySelectorAll('.chip'),function(b){b.classList.toggle('active',b.dataset.stage===stage);});
+      pickQueue();render();return;
+    }
+  });
+  $('exportBtn').onclick=function(){
+    var blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),srs:state},null,2)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ai-fluency-hub-review.json';a.click();URL.revokeObjectURL(a.href);
+  };
+  $('importBtn').onclick=function(){$('importFile').click();};
+  $('importFile').onchange=function(e){
+    var f=e.target.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){try{var d=JSON.parse(r.result);state=d.srs||{};save(KEY,state);pickQueue();render();alert('复习记录已导入。');}catch(err){alert('导入失败：文件格式不正确');}};
+    r.readAsText(f);
+  };
+  $('resetBtn').onclick=function(){if(!confirm('清空所有卡片的复习排期与间隔记录？'))return;state={};save(KEY,state);pickQueue();render();};
+  pickQueue();render();
+})();
+</script>
+</body>
+</html>
